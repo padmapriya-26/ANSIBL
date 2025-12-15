@@ -1,0 +1,31 @@
+# to install webserver
+- name: installing apache server
+  become: true
+  hosts: all
+  tasks:
+  - name: install apache2
+    apt:
+      name: apache2
+      state: present
+      update_cache: yes
+
+
+
+---
+- name: Installing nginx
+  become: true
+  hosts: all
+  tasks:
+    - name: Nginx
+      apt:
+        name: install nginx
+        state: present
+        update_cache: yes
+      service:
+        name: start service
+        state: started
+        enabled: yes
+~                                                                                    
+~                                                                                    
+~                                                                                    
+~                         

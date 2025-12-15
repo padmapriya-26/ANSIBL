@@ -1,0 +1,13 @@
+---
+- name: creating one folder
+  hosts: all
+  become: true
+  tasks:
+   - name: creation of folder
+     file:
+       name: /root/priya
+       state: directory
+   - name: creation of file
+     file:
+       name: /root/priya/lvm
+       state: touch

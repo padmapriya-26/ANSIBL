@@ -1,0 +1,16 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Install apache httpd
+      apt:
+       name: apache2
+       state: present
+       updatae_cache: yes
+    - name: copy file
+      copy:
+       src: index.html
+       dest: /var/www/html
+       owner: root
+       group: root
+       mode: '0644'

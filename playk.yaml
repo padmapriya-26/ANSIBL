@@ -1,0 +1,15 @@
+---
+- name: Install and start nginx
+  hosts: all
+  become: yes
+  tasks:
+    - name: Installing the nginx package
+      apt:
+       name: nginx
+       state: present
+       update_cache: yes
+    - name: Start the service
+      service:
+        name: nginx
+        state: started
+        enabled: yes

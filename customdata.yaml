@@ -1,0 +1,21 @@
+---
+- name: Installing and start the server
+  become: yes
+  hosts: all
+  # tasks:
+  #   - name: Install & custon data
+  #     apt:
+  #     name: Installing the server
+  #     state: present
+  #   - name: starting the server
+  #     service:
+  #     name: start the service
+  #     state: started
+  #     enabled: yes
+  #   - name: copy the file
+  #     copy:
+  #      src: index.html
+  #      dest: /var/www/html/index.html
+  roles: 
+        - ansible-galaxy role install NinganagoudaPolicepatil.docker
+  debug: this is my {{dog}}

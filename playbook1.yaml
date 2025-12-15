@@ -1,0 +1,29 @@
+---
+- hosts: all
+  become: yes
+  tasks:
+   - name: pull image from gar
+     docker_image:
+      name: us-south1-docker.pkg.dev/sinuous-voice-476704-d4/pythonapp/python:v1           
+      source: pull
+   - name: run image to create container
+     docker_container:
+      name: flaskapp
+      image: us-south1-docker.pkg.dev/sinuous-voice-476704-d4/pythonapp/python:v1           
+      state: started
+      ports:
+      - "83:5000"
+
+
+
+
+
+
+
+
+
+
+
+
+
+

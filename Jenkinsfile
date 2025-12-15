@@ -1,0 +1,54 @@
+pipeline {
+    agent any
+    
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('docker-creds')
+    }
+    
+    stages {
+        stage('Clone Repository') {
+            steps {
+                checkout scm
+            }
+        }
+        
+        stage('Build Docker Images in Parallel') {
+            parallel {
+                stage('Build Java Image') {
+                    steps {
+                        dir('java') {
+                            sh 'docker build -t padmapriya26/java_image:latest .'
+                        }
+                    }
+                }
+                
+                stage('Build Nginx Image') {
+                    steps {
+                        dir('nginx') {
+                            sh 'docker build -t padmapriya26/nginx_image:latest .'
+                        }
+                    }
+                }
+                
+                stage('Build Python Image') {
+                    steps {
+                        dir('python') {
+                            sh 'docker build -t padmapriya26/python_image:latest .'
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Push to Docker Hub') {
+            steps {
+                sh """
+                    echo "$DOCKERHUB_CREDENTIALS_PSW" | docker login -u "$DOCKERHUB_CREDENTIALS_USR" --password-stdin
+                    docker push padmapriya26/python_image:latest
+                    docker push padmapriya26/java_image:latest
+                    docker push padmapriya26/nginx_image:latest
+                """
+            }
+        }
+    }
+}
